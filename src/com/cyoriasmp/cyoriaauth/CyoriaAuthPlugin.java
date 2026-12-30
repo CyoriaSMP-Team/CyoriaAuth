@@ -220,8 +220,12 @@ public final class CyoriaAuthPlugin extends JavaPlugin implements Listener {
             return;
         }
         try {
-            Boolean linked = central.accountStatus(player.getName(), player.getUniqueId().toString()).enrolled();
-            if (!linked) {
+            if (result.username() == null || !result.username().equalsIgnoreCase(player.getName())) {
+                player.sendMessage("§cDevice code นี้ผูกกับบัญชีอื่น ไม่สามารถเข้าสู่ระบบได้");
+                return;
+            }
+            CentralAccountClient.StatusResult status = central.accountStatus(player.getName(), player.getUniqueId().toString());
+            if (!status.success() || !status.enrolled()) {
                 player.sendMessage("§cบัญชีกลางยังไม่ได้ลงทะเบียน enrollment ไม่สำเร็จ");
                 return;
             }
