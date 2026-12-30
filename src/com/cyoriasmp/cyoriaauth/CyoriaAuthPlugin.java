@@ -18,7 +18,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.plugin.java.JavaPlugin;
-import org.bukkit.scheduler.BukkitTask;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 
 /**
  * CyoriaAuth — GPL-3.0 account/auth bridge for AuthMe servers.
@@ -33,7 +33,7 @@ public final class CyoriaAuthPlugin extends JavaPlugin implements Listener {
     private AuthMeUiModule authMeUi;
     private final Map<UUID, PendingDevice> pendingDevices = new ConcurrentHashMap<>();
 
-    private record PendingDevice(String deviceCode, BukkitTask pollTask) {}
+    private record PendingDevice(String deviceCode, ScheduledTask pollTask) {}
 
     @Override
     public void onEnable() {
@@ -182,7 +182,7 @@ public final class CyoriaAuthPlugin extends JavaPlugin implements Listener {
                 player.sendMessage("§e[Cyoria] §fเปิด " + uri + " แล้วกรอกรหัส §a" + start.userCode()
                     + " §fเพื่อยืนยันบัญชี (หมดอายุใน " + (start.expiresInSeconds() / 60) + " นาที)");
                 long period = Math.max(2, start.intervalSeconds());
-                BukkitTask poll = Bukkit.getAsyncScheduler().runAtFixedRate(this, pollTask -> {
+                ScheduledTask poll = Bukkit.getAsyncScheduler().runAtFixedRate(this, pollTask -> {
                     if (!player.isOnline()) {
                         pendingDevices.remove(playerId);
                         pollTask.cancel();

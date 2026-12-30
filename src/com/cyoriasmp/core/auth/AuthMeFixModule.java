@@ -40,7 +40,6 @@ public final class AuthMeFixModule {
         this.registerCommands = registerCommands;
     }
 
-    @Override
     public void enable() throws Exception {
         Settings settings = Settings.load(plugin);
         AuthMeApi api = AuthMeApi.getInstance();
@@ -103,7 +102,6 @@ public final class AuthMeFixModule {
         return this.getAuthService();
     }
 
-    @Override
     public void disable() {
         if (this.apiServer != null) {
             this.apiServer.stop();

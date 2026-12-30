@@ -46,7 +46,6 @@ public final class AuthMeUiModule {
         this.registerCommand = registerCommand;
     }
 
-    @Override
     public void enable() {
         this.settingsManager = new SettingsManager(plugin);
         this.authBridge = new AuthenticationBridge(plugin);
@@ -115,7 +114,6 @@ public final class AuthMeUiModule {
         listeners.add(listener);
     }
 
-    @Override
     public void disable() {
         for (Listener listener : listeners) {
             HandlerList.unregisterAll(listener);
