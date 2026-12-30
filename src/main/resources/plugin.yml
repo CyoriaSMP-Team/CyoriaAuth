@@ -1,0 +1,44 @@
+name: CyoriaAuth
+version: 1.0.0
+main: com.cyoriasmp.cyoriaauth.CyoriaAuthPlugin
+api-version: '1.21'
+folia-supported: true
+authors: [CyoriaSMP Team]
+description: AuthMe + Cyoria central account integration (Launcher SSO, Discord verify, AuthMeUI, AuthMeFIX)
+depend: [AuthMe]
+softdepend: [FastLoginPlus, PlaceholderAPI, packetevents]
+commands:
+  verify:
+    description: Verify Discord account linking via account.cyoriasmp.com
+    usage: /verify <6-digit-code>
+  device:
+    description: Start Cyoria Launcher SSO device approval
+    usage: /device
+    aliases: [launcherlogin, cyorialogin]
+  twofactor:
+    description: AuthMeFIX two-factor authentication
+    usage: /twofactor
+    permission: authmefix.policy.staff
+  security:
+    description: AuthMeFIX security center
+    usage: /security
+  authmefix:
+    description: AuthMeFIX administration
+    usage: /authmefix
+    permission: authmefix.admin
+  authmeui:
+    description: AuthMeUI dialog administration
+    usage: /authmeui
+    permission: authmeui.command
+  cyoriaauth:
+    description: CyoriaAuth administration
+    usage: /cyoriaauth <status|reload>
+    permission: cyoriaauth.admin
+permissions:
+  cyoriaauth.admin: {description: Manage CyoriaAuth, default: op}
+  authmefix.admin: {description: AuthMeFIX administration, default: op}
+  authmefix.policy.staff: {description: AuthMeFIX staff security policy, default: false}
+  authmefix.policy.strict: {description: AuthMeFIX strict security policy, default: false}
+  authmeui.command: {description: Use AuthMeUI dialog commands, default: true}
+  authmeui.admin: {description: Reload AuthMeUI configuration, default: op}
+  authmeui.bypass: {description: Bypass AuthMeUI authentication dialogs, default: false}

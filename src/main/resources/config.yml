@@ -1,0 +1,24 @@
+# CyoriaAuth — GPL-3.0 account bridge for other servers.
+# Central account service: https://account.cyoriasmp.com
+account:
+  base-url: "https://account.cyoriasmp.com"
+  # Identifies this Minecraft server to the central /api/game/* API.
+  # The key is also read from CYORIA_GAME_SERVER_KEY when left blank.
+  server-id: ""
+  server-key: ""
+
+launcher-sso:
+  enabled: true
+  # Automatically start the device flow on join for unauthenticated players.
+  auto-start: false
+  verification-uri: "https://account.cyoriasmp.com/device"
+
+premium:
+  # Enrollment policy: verified premium identity never auto-registers.
+  # Set to true only after central account linking is verified.
+  allow-auto-login-when-linked: true
+  fail-closed: true
+
+security:
+  request-timeout-seconds: 5
+  fail-closed-on-central-outage: true
