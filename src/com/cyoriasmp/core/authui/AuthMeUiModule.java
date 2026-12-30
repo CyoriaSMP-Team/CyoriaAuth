@@ -1,6 +1,5 @@
 package com.cyoriasmp.core.authui;
 
-import com.cyoriasmp.core.module.CyoriaModule;
 import com.cyoriasmp.core.authui.authentication.AuthenticationBridge;
 import com.cyoriasmp.core.authui.commands.AuthMeUICommand;
 import com.cyoriasmp.core.authui.configuration.SettingsManager;
@@ -27,7 +26,7 @@ import java.util.logging.Level;
  * Its services and listeners receive the CyoriaCore JavaPlugin instance and
  * use a namespaced authmeui.yml file inside the CyoriaCore data folder.
  */
-public final class AuthMeUiModule implements CyoriaModule {
+public final class AuthMeUiModule {
     private final JavaPlugin plugin;
     private final boolean registerCommand;
     private final List<Listener> listeners = new ArrayList<>();

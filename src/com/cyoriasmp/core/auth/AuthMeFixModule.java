@@ -1,6 +1,5 @@
 package com.cyoriasmp.core.auth;
 
-import com.cyoriasmp.core.module.CyoriaModule;
 import fr.xephi.authme.api.v3.AuthMeApi;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.PluginCommand;
@@ -26,7 +25,7 @@ import java.util.Objects;
  * service, repository, commands and listener are attached to CyoriaCore so
  * the final artifact has one plugin identity and one enable/disable sequence.
  */
-public final class AuthMeFixModule implements CyoriaModule {
+public final class AuthMeFixModule {
     private final JavaPlugin plugin;
     private final boolean registerCommands;
     private AuthService auth;
